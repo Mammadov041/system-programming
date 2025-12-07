@@ -1,0 +1,37 @@
+public static void Main()
+        {
+            string srcPath = @"C:\Users\Cavid\Desktop\from.txt";
+            string destPath = @"C:\Users\Cavid\Desktop\to.txt";
+
+            // Delete the file if it exists.
+            if (!File.Exists(srcPath))
+            {
+                Console.WriteLine("File not exists");
+                return;
+            }
+
+            //Create the file.
+            using (FileStream fsRead =new FileStream(srcPath, FileMode.Open, FileAccess.Read))
+            {
+                Console.WriteLine($"Size {fsRead.Length} bytes");
+                using (FileStream fsWrite = new FileStream(destPath, FileMode.Create, FileAccess.Write))
+                {
+                    var len = 10;
+                    var fileSize = fsRead.Length;
+                    byte[] buffer = new byte[len];
+
+                    do
+                    {
+                        len = fsRead.Read(buffer, 0, buffer.Length); // 8
+                        fsWrite.Write(buffer, 0, len);
+
+                        Console.WriteLine(fileSize);
+                        fileSize -= len;
+
+                        Thread.Sleep(5);
+
+                    } while (len != 0);
+                    
+                }
+            }
+        }

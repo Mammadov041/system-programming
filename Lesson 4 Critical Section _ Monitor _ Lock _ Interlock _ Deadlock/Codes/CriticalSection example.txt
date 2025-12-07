@@ -1,0 +1,151 @@
+
+Console.WriteLine("Hello, World!");
+// ---------------------------------------------------------
+// Internal Thread => Bir Process daxilindeki Threadler Internal Threadler adlanir.
+// External Thread => Bir Process daxilindeki Threadler Diger Process ucun External adlanir.
+
+// Critical Section => Bir ishi Eyni anda Birnece Threadin Icra etmesi aninda yaranan bolme ve Problemlerdir.
+// ---------------------------------------------------------
+object _lock = new object();
+List<Thread> threads = new List<Thread>();
+
+for (int i = 0; i < 5; i++)
+{
+    Thread thread = new Thread(() =>
+    {
+        for (int i = 0; i < 100000; i++)
+        {
+            #region CriticalSection
+            // Critical Section => Bir ishi Eyni anda Birnece Threadin Icra etmesi aninda yaranan bolme ve Problemlerdir.
+            //Counter.Count++;
+            #endregion
+
+
+
+            #region InterLock
+
+
+            // Counter.Count++;
+            // Interlocked.Increment(ref Counter.Count);
+            // Interlocked.Decrement(ref Counter.Count);
+            // Interlocked.Add(ref Counter.Count, 3);
+
+
+
+            // Interlocked.Increment(ref Counter.Count); 
+            // ------------------------------------------------
+            // Qeyd: Eyer criticalsection bash veren hisse  cox setirlidirse bu yerde ujey interlock  ile problemi helletmek cetinleshir
+
+
+            //Interlocked.Increment(ref Counter.Count);
+            //if (Counter.Count % 2 == 0)
+            //    Interlocked.Increment(ref Counter.Count_2);
+            #endregion
+
+
+
+            #region Manitor
+            //// 1
+            //Monitor.Enter(_lock); // -1
+            //// 2 
+
+            //Counter.Count++;
+            //if (Counter.Count % 2 == 0)
+            //    Counter.Count_2++;
+
+            //Monitor.Exit(_lock);
+            #endregion
+
+
+            #region Monitor Check
+            //// 2 
+            //// 1
+
+            //Monitor.Enter(_lock);
+
+            //try
+            //{
+            //    Counter.Count++;
+            //    if (Counter.Count % 2 == 0)
+            //        Counter.Count_2++;
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //finally
+            //{
+            //    Monitor.Exit(_lock);
+            //}
+
+
+            #endregion
+
+            #region Monitor TryEnter
+            //// 2 
+            //// 1
+
+            //bool taken = false;
+            //Monitor.Enter(_lock, ref taken);
+
+            //try
+            //{
+            //    Counter.Count++;
+            //    if (Counter.Count % 2 == 0)
+            //        Counter.Count_2++;
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //finally
+            //{
+            //    if(taken)
+            //        Monitor.Exit(_lock);
+            //}
+
+            #endregion
+
+            #region lock
+            // Lock  is Monitors syntactic sugar
+            lock(_lock)
+            {
+                Counter.Count++;
+                if (Counter.Count % 2 == 0)
+                    Counter.Count_2++;
+            }
+
+            #endregion
+        }
+    });
+    threads.Add(thread);
+}
+
+
+
+foreach (var thread in threads)
+    thread.Start();
+
+// Maini gozletmek
+// wait for all threads to finish
+foreach (var thread in threads)
+    thread.Join();
+
+Console.WriteLine(Counter.Count);
+Console.WriteLine(Counter.Count_2);
+
+
+
+
+
+
+
+
+
+
+// Bu global bir deyerdir.
+static class Counter
+{
+    public static int Count = 0;
+    public static int Count_2 = 0;
+}

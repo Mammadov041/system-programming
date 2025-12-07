@@ -1,0 +1,3 @@
+Dersde yazdiqiniz tapsiriqi tamalayin. 
+
+Task async awit ile yazilmalidir.

@@ -1,0 +1,199 @@
+using System.Diagnostics; // Process class-i bu kitabxanadan cagiririq
+
+Console.WriteLine("Hello, World!");
+
+
+// Process class-i ile is
+
+// Process.GetCurrentProcess().Kill(); // Prosesi oldurur
+// Console.WriteLine("Hakuna Matata");
+
+
+
+//Console.WriteLine(Process.GetCurrentProcess().ProcessName) ; // Prosesin adini qaytarir
+//Console.WriteLine(Process.GetCurrentProcess().Id); // Prosesin ID-sini qaytarir
+//Console.WriteLine(Process.GetCurrentProcess().MachineName); // Prosesin islediyi komputerin adini qaytarir
+//Console.WriteLine(Process.GetCurrentProcess().MainModule); // Prosesin bas modulunu qaytarir
+//Console.WriteLine(Process.GetCurrentProcess().PriorityClass);
+//Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.High; // Prosesin prioritetini deyisir
+//Console.WriteLine(Process.GetCurrentProcess().BasePriority);  // Prosesin bas prioritetini qaytarir
+//Thread.Sleep(5000);
+//Console.WriteLine(Process.GetCurrentProcess().UserProcessorTime); // Prosesin istifade olunan prosessor vaxtini qaytarir
+//Console.WriteLine(Process.GetCurrentProcess().TotalProcessorTime); // Prosesin umumi istifade olunan prosessor vaxtini qaytarir
+
+//Console.WriteLine(Process.GetCurrentProcess().StartTime);
+
+
+
+// ------------------------------------------------------------------------------------
+
+//var newprocess = Process.Start("notepad");
+
+//Thread.Sleep(5000);
+
+
+//newprocess.Kill(); // Prosesi oldurur
+
+//Console.WriteLine(newprocess.StartTime);
+//Console.WriteLine(newprocess.ExitTime);
+
+// ------------------------------------------------------------------------------------
+
+//var allProcess = Process.GetProcesses().ToList();
+
+//foreach (var item in allProcess)
+//{
+//    Console.WriteLine(item.ProcessName);
+//    Console.WriteLine(item.Id);
+//    Console.WriteLine(item.MachineName);
+
+//    //if(item.ProcessName == "mspaint")
+//    //{
+//    //    item.Kill();
+//    //}
+
+//    if(item.Id == 67100)
+//    {
+//        item.Kill();
+//    }
+
+//    //Console.WriteLine(item.MainModule);
+//    //Console.WriteLine(item.PriorityClass);
+//    //Console.WriteLine(item.BasePriority);
+//    //Console.WriteLine(item.UserProcessorTime);
+//    //Console.WriteLine(item.TotalProcessorTime);
+//    //Console.WriteLine(item.StartTime);
+//    //Console.WriteLine(item.ExitTime);
+//    Console.WriteLine("-------------------------------------------------");
+//}
+
+
+
+
+
+
+//var processim =Process.GetProcessById(65748);
+
+//processim.Kill();
+
+
+
+
+
+
+
+
+//var processim = Process.GetProcessesByName("mspaint");
+
+//foreach (var item in processim)
+//{
+//    item.Kill();
+//}
+// ------------------------------------------------------------------
+// ------------------------------------------------------------------
+
+//Process.Start("notepad"); // Yeni proses acmaq ucun istifade olunur
+//Process.Start("mspaint"); 
+//Process.Start("C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"); 
+//Process.Start("C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",  "--inprivate");
+
+
+
+
+
+//ProcessStartInfo processStartInfo = new ProcessStartInfo();
+//processStartInfo.FileName = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+//processStartInfo.ArgumentList.Add("--inprivate");
+//processStartInfo.ArgumentList.Add("www.google.com");
+//processStartInfo.ArgumentList.Add("www.google.com/search?q=Penahli+kimdir?");
+
+//Process.Start(processStartInfo);
+
+// ----------------------------------------------------------------------------------------------
+
+//Thread -- class-i
+//void foo()
+//{
+//    while(true)
+//    {
+//        Console.WriteLine("x");
+//    }
+//}
+
+//Thread penahli = new Thread(foo);
+//penahli.Start();
+
+
+
+
+
+
+
+//Thread penahli = new Thread(() =>
+//{
+//    while (true)
+//    {
+//        Console.WriteLine("x");
+//    }
+//});
+//penahli.Start();
+
+
+
+//// main thread
+//while (true)
+//{
+//    Console.WriteLine("\ty");
+//}
+
+//--------------------------------------------------------------------
+Thread penahli = new Thread(() =>
+{
+    int a = 50;
+    while (a>0)
+    {
+        Console.WriteLine($"x -> {a}");
+    Thread.Sleep(500);
+        a -= 1;
+
+    }
+});
+
+penahli.IsBackground = false;
+penahli.Start();
+
+
+Console.WriteLine("Hakuna Matata");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

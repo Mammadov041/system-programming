@@ -1,0 +1,10 @@
+https://www.mockaroo.com/
+
+https://www.markopapic.com/csharp-under-the-hood-locking.html
+http://yonifedaeli.blogspot.com/2017/03/sync-block-index-sbi-object-header-word.html
+
+https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked?view=net-7.0
+https://www.c-sharpcorner.com/UploadFile/1d42da/interlocked-class-in-C-Sharp-threading/
+https://dotnettutorials.net/lesson/interlocked-vs-lock-in-csharp/
+
+https://dotnettutorials.net/lesson/multithreading-using-monitor/

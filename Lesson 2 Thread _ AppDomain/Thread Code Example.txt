@@ -1,0 +1,355 @@
+
+
+using System.Net;
+
+Console.WriteLine("Hello, World!");
+
+// -------------------------------------------------------------------------
+//Thread.CurrentThread.Name = "Main Thread";
+//Console.WriteLine(Thread.CurrentThread.Name);
+//Console.WriteLine(Thread.CurrentThread.ManagedThreadId);
+
+
+//Thread.Sleep(1000);
+//Console.WriteLine();
+//Thread thread = new(() =>
+//{
+//    Thread.CurrentThread.Name = "Worker Thread";
+//    Console.WriteLine(Thread.CurrentThread.Name);
+//    Console.WriteLine(Thread.CurrentThread.ManagedThreadId);
+//});
+//thread.Start();
+// -------------------------------------------------------------------------
+
+
+// All Examples
+
+// Example__1();
+// Example__2();
+// Example__3();
+// Example__4();
+// Example__5();
+// Example__6();
+// Example__7();
+// Example__8();
+// Example__9();
+// Example__10();
+// Example__11();
+// Example__12();
+// Example__13();
+
+
+
+return;
+
+static void Example__1()
+{
+    Thread thread = new Thread(foo);
+
+    thread.Name = "Fo -nu ekrana cixaran thread";
+    thread.Start();
+
+
+
+    while (true)
+    {
+        Console.WriteLine("Main");
+        Thread.Sleep(150);
+    }
+
+    void foo()
+    {
+        while (true)
+        {
+            Console.WriteLine("Hello from foo");
+            Thread.Sleep(500);
+        }
+    }
+}
+static void Example__2()
+{
+    Thread thread = new Thread(foo);
+
+    thread.Name = "Fo -nu ekrana cixaran thread";
+    thread.Start("Penahli Salam");
+
+
+
+    while (true)
+    {
+        Console.WriteLine("Main");
+        Thread.Sleep(150);
+    }
+
+    void foo(object? obj)
+    {
+        while (true)
+        {
+            Console.WriteLine(obj);
+            Thread.Sleep(500);
+        }
+    }
+}
+static void Example__3()
+{
+    Thread thread = new(() =>
+    {
+        Console.WriteLine("Lambda vasitesi ile yaradilmish Thread");
+    });
+
+    thread.Start();
+
+
+    Console.WriteLine("Mai Thread ");
+}
+static void Example__4()
+{
+    Thread thread = new(delegate ()
+    {
+        Console.WriteLine("delegate vasitesi ile yaradilmish Thread");
+    });
+
+    thread.Start();
+    Console.WriteLine("Mai Thread ");
+}
+static void Example__5()
+{
+    new Thread(() =>
+    {
+        Console.WriteLine("Lambda vasitesi ile yaradilmish Thread");
+    }).Start();
+
+    Console.WriteLine("Mai Thread ");
+}
+static void Example__6()
+{
+    Thread thread = new(() =>
+    {
+        WebClient webClient = new WebClient();
+
+        webClient.DownloadFile("https://nnnm.mnuu.nu/api/v1/download?sig=lOcJua%2BkMKRL7TbJJJeC4233UGxpnOdh48M0p2Lf6qXpaOk9SWocp%2BZJFUd2d0zb8mIKpggaLw0ymnm7N%2Fsl%2F5BOC%2BvD4nSoXgU7%2FGkCrhzBn10AywawMvBFOThT5RqR3OtYtityLYRcECI6OzMC%2FbGZttsZOksZViaF0lLPIBpv6e40coHSy%2BeivyohmLpuHU4GdtK66vW53r6mzYlgRGteCyAHQkdsy2TsRdmHlyu7l6dwKIC6R7xwU2nQMCInJL%2Bl8kPccTffeSFudIS3g%2FalbFcVvlolq2y4D0YoFENDul5hvSIc%2FzlNsmNRNeMI0T1X0ai8MuVecShguuUmcQ%3D%3D", "Step Music.mp3");
+
+    });
+
+
+    thread.Start();
+
+    for (int i = 0; i < 20; i++)
+    {
+        Console.WriteLine("Main: " + i);
+        Thread.Sleep(500);
+    }
+}
+static void Example__7()
+{
+    Thread thread = new(() =>
+    {
+
+        using FileStream imageStream = new FileStream($@"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}/images.jpg", FileMode.Open, FileAccess.Read);
+
+        using FileStream copyImage = new FileStream($@"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}/Step/DOQoN (copy).png", FileMode.Create, FileAccess.Write);
+
+        byte[] buffer = new byte[10];
+
+        int canRead;
+
+        do
+        {
+            canRead = imageStream.Read(buffer, 0, buffer.Length);
+            copyImage.Write(buffer, 0, buffer.Length);
+            Thread.Sleep(100);
+
+        } while (canRead > 0);
+
+    });
+
+    thread.Start();
+
+    for (int i = 0; i < 11; i++)
+    {
+        Console.WriteLine("Main: " + i);
+        Thread.Sleep(150);
+    }
+}
+static void Example__8()
+{
+    new Thread(() =>
+    {
+        string srcPath = @$"C:\Users\{Environment.UserName}\Desktop\from.txt";
+        string destPath = @$"C:\Users\{Environment.UserName}\Desktop\to.txt";
+
+        // Delete the file if it exists.
+        if (!File.Exists(srcPath))
+        {
+            Console.WriteLine("File not exists");
+            return;
+        }
+
+        //Create the file.
+        using (FileStream fsRead = new FileStream(srcPath, FileMode.Open, FileAccess.Read))
+        {
+            Console.WriteLine($"Size {fsRead.Length} bytes");
+
+
+            using (FileStream fsWrite = new FileStream(destPath, FileMode.Create, FileAccess.Write))
+            {
+                var len = 50;
+                var fileSize = fsRead.Length;
+                byte[] buffer = new byte[len];
+
+                do
+                {
+                    len = fsRead.Read(buffer, 0, buffer.Length); // 8
+                    fsWrite.Write(buffer, 0, len);
+
+                    Console.WriteLine(fileSize);
+                    fileSize -= len;
+                } while (len != 0);
+
+            }
+        }
+    }).Start();
+
+    for (int i = 0; i < 11; i++)
+    {
+        Console.WriteLine("Main: " + i);
+        Thread.Sleep(150);
+    }
+}
+static void Example__9()
+{
+    Thread thread = new Thread(() =>
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            Console.WriteLine("Worker: " + i);
+            Thread.Sleep(500);
+        }
+    });
+
+    thread.Start();
+
+    Console.ReadLine();
+    thread.Suspend(); // thread -i durdurur. pause editikten sonra devam etmek icin resume kullanilir.
+    Console.ReadLine();
+    thread.Resume(); // thread -i durdugumuz yerden devam ettirir.
+}
+static void Example__10()
+{
+    Thread thread = new Thread(() =>
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            Console.WriteLine("Worker: " + i);
+            Thread.Sleep(500);
+        }
+    });
+
+    thread.Start();
+
+    int select = 1;
+
+    while (true)
+    {
+        ConsoleKeyInfo info = Console.ReadKey(true);
+        if (info.Key == ConsoleKey.Enter)
+        {
+            if (select == 1)
+            {
+                thread.Suspend();
+                select = 2;
+            }
+            else if (select == 2)
+            {
+                thread.Resume();
+                select = 1;
+            }
+        }
+
+    }
+}
+static void Example__11()
+{
+    Thread thread = new Thread(() =>
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            Console.WriteLine("Worker: " + i);
+            Thread.Sleep(500);
+        }
+    });
+
+    thread.Start();
+
+    int select = 1;
+
+    while (true)
+    {
+        ConsoleKeyInfo info = Console.ReadKey(true);
+        if (info.Key == ConsoleKey.Enter)
+        {
+            if (select == 1)
+            {
+                thread.Suspend(); // thread -i durdurur. pause editikten sonra devam etmek icin resume kullanilir.
+                select = 2;
+            }
+            else if (select == 2)
+            {
+                thread.Resume(); // thread -i durdugumuz yerden devam ettirir.
+                select = 1;
+            }
+        }
+        else if (info.Key == ConsoleKey.Escape)
+        {
+            thread.Abort(); // thread -i oldurur. Runing-i dayandirir
+        }
+
+    }
+}
+static void Example__12()
+{
+    string name = "Penahli";
+
+    Thread thread_1 = new Thread(() =>
+    {
+        Console.WriteLine(name);
+    });
+
+
+
+    Thread thread_2 = new Thread(() =>
+    {
+        Console.WriteLine(name);
+    });
+
+
+    thread_1.Start();
+    thread_2.Start();
+
+    name = "Huseynli";
+
+
+    Console.WriteLine("Main");
+}
+static void Example__13()
+{
+    List<Thread> threads = new();
+
+    for (int i = 0; i < 10; i++)
+    {
+        int index = i;
+        Thread thread = new(() =>
+        {
+            Console.WriteLine("Thread: " + index);
+        });
+
+        threads.Add(thread);
+    }
+
+
+    foreach (var thread in threads)
+    {
+        thread.Start();
+        thread.Join(); // thread -i dayandirir. Main thread -i dayandirir.
+    }
+}

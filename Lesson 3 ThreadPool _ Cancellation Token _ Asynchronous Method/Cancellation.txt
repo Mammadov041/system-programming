@@ -1,0 +1,57 @@
+//void MoneyTransfer(CancellationToken token)
+//{
+//    WriteLine(Thread.CurrentThread.ManagedThreadId);
+
+//    for (int i = 0; i < 10; i++)
+//    {
+//        if (token.IsCancellationRequested)
+//        {
+//            WriteLine("Cancelled");
+//            return;
+//        }
+
+//        WriteLine("Take Money");
+//        Thread.Sleep(2000);
+//        WriteLine("Send Money");
+//    }
+//}
+
+
+
+
+
+void MoneyTransfer(CancellationToken token)
+{
+    WriteLine(Thread.CurrentThread.ManagedThreadId);
+
+    try
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            token.ThrowIfCancellationRequested();
+
+            WriteLine("Take Money");
+            Thread.Sleep(2000);
+            WriteLine("Send Money");
+        }
+    }
+    catch (OperationCanceledException ex)
+    {
+        WriteLine($"catch -> {ex.Message}");
+    }
+}
+
+
+
+
+
+using var cts = new CancellationTokenSource();
+
+ThreadPool.QueueUserWorkItem(_ =>
+{
+    MoneyTransfer(cts.Token);
+});
+
+
+ReadLine();
+cts.Cancel();
